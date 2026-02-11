@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARG Shopping - Shoes & Hoodies</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* HEADER */
+header {
+    background-color: #131921;
+    color: #fff;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin-left: 20px;
+    font-size: 24px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* SEARCH */
+.search-bar {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.search-bar input {
+    padding: 8px;
+    width: 250px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.search-bar button {
+    padding: 8px 16px;
+    background-color: #f0c14b;
+    border: none;
+    border-radius: 4px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: #e2a70e;
+}
+
+/* MAIN */
+.main-container {
+    display: flex;
+    padding: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 200px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-right: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* PRODUCTS */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+.product {
+    background-color: #fff;
+    border-radius: 8px;
+    width: 220px;
+    margin: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+}
+
+.product img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.product h3 {
+    font-size: 18px;
+}
+
+.product p {
+    color: #777;
+    font-size: 14px;
+}
+
+.product .rating {
+    color: #f0c14b;
+}
+
+.product .price {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.add-to-cart {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f0c14b;
+    color: #111;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.add-to-cart:hover {
+    background-color: #e2a70e;
+}
+
+/* ORDER FORM */
+.order-form {
+    display: none;
+    background: #fff;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.order-form input,
+.order-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.order-form button {
+    background-color: #f0c14b;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.order-form button:hover {
+    background-color: #e2a70e;
+}
+
+/* CONFIRMATION */
+.confirmation-message {
+    display: none;
+    background-color: #fff;
+    padding: 20px;
+    margin: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+footer {
+    background-color: #131921;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ARG Shopping</h1>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shoes</a></li>
+            <li><a href="#">Hoodies</a></li>
+            <li><a href="#">Cart</a></li>
+        </ul>
+    </nav>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+        <button onclick="searchProducts()">Search</button>
+    </div>
+</header>
+
+<div class="main-container">
+
+    <div class="sidebar">
+        <h3>Filters</h3>
+        <strong>Category</strong>
+        <ul>
+            <li>Shoes</li>
+            <li>Hoodies</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="product">
+            <img src="img1.jpg" alt="Sneakers">
+            <h3>Sporty Sneakers</h3>
+            <p>Comfortable sneakers</p>
+            <div class="rating">★★★★☆</div>
+            <div class="price">₹499</div>
+            <button class="add-to-cart" onclick="showOrderForm('Sporty Sneakers',499)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="img2.jpg" alt="Running Shoes">
+            <h3>Running Shoes</h3>
+            <p>High performance</p>
+            <div class="rating">★★★★★</div>
+            <div class="price">₹599</div>
+            <button class="add-to-cart" onclick="showOrderForm('Running Shoes',599)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="img3.jpg" alt="Hoodie">
+            <h3>Cozy Hoodie</h3>
+            <p>Warm winter hoodie</p>
+            <div class="rating">★★★★☆</div>
+            <div class="price">₹1499</div>
+            <button class="add-to-cart" onclick="showOrderForm('Cozy Hoodie',1499)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="img4.jpg" alt="Zip Hoodie">
+            <h3>Zip-up Hoodie</h3>
+            <p>Stylish hoodie</p>
+            <div class="rating">★★★★☆</div>
+            <div class="price">₹1999</div>
+            <button class="add-to-cart" onclick="showOrderForm('Zip-up Hoodie',1999)">Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="order-form" id="order-form">
+    <h3>Enter Your Details</h3>
+    <form onsubmit="submitOrder(event)">
+        <input type="text" placeholder="Full Name" required>
+        <textarea placeholder="Address" required></textarea>
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="State" required>
+        <input type="text" placeholder="Pincode" pattern="[0-9]{5,6}" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Phone" required>
+        <button type="submit">Submit Order</button>
+    </form>
+</div>
+
+<div class="confirmation-message" id="confirmation-message">
+    <h3>Thank you for your order!</h3>
+    <p>Your order has been placed successfully.</p>
+</div>
+
+<footer>
+    <p>&copy; 2025 ARG Shopping | All Rights Reserved</p>
+</footer>
+
+<script>
+let orderedProduct = '';
+let orderedPrice = 0;
+
+function showOrderForm(name, price) {
+    orderedProduct = name;
+    orderedPrice = price;
+    document.getElementById('order-form').style.display = 'block';
+}
+
+function submitOrder(e) {
+    e.preventDefault();
+    document.getElementById('order-form').style.display = 'none';
+    document.getElementById('confirmation-message').style.display = 'block';
+    console.log("Order:", orderedProduct, orderedPrice);
+}
+
+/* SEARCH FUNCTION */
+function searchProducts() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+        let name = product.querySelector("h3").innerText.toLowerCase();
+        let desc = product.querySelector("p").innerText.toLowerCase();
+
+        if (name.includes(input) || desc.includes(input)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+
+/* LIVE SEARCH */
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    searchProducts();
+});
+</script>
+
+</body>
+</html>
